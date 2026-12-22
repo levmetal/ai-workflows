@@ -1,0 +1,20 @@
+# Cartel A4 de prueba (595 x 842 pt)
+file.new {"preset": "A4", "margins": 36, "title": "Prueba agentes"}
+swatch.create {"name": "Verde Craft", "color": "#7bb51c"}
+swatch.create {"name": "Tinta", "color": "#1f2a1a"}
+frame.create {"rect": [0, 0, 595, 842], "content": "graphic"}
+object.fill {"swatch": "Tinta", "ids": ["$3.id"]}
+frame.create {"rect": [0, 560, 595, 842], "content": "graphic"}
+object.fill {"swatch": "Verde Craft", "ids": ["$5.id"]}
+frame.create {"rect": [48, 90, 547, 330], "content": "text", "text": "Feria de Diseño\nSábado 25 de octubre · Plaza Central"}
+text.select {"story": "$7.story", "anchor": 0, "focus": 16}
+type.char {"attrs": {"size": 60, "fontStyle": "Bold", "fill": "[Paper]"}}
+text.select {"story": "$7.story", "anchor": 17, "focus": 60}
+type.char {"attrs": {"size": 20, "fill": "Verde Craft"}}
+frame.create {"rect": [48, 360, 547, 520], "content": "text", "text": "Maquetado de principio a fin por un agente usando la CLI de DesignCraft: marcos, muestras de color, estilos de carácter y exportación a PDF y PNG."}
+text.select {"story": "$12.story", "anchor": 0, "focus": 500}
+type.char {"attrs": {"size": 16, "fill": "[Paper]"}}
+frame.create {"rect": [48, 600, 547, 800], "content": "text", "text": "ENTRADA LIBRE"}
+text.select {"story": "$15.story", "anchor": 0, "focus": 13}
+type.char {"attrs": {"size": 54, "fontStyle": "Bold", "fill": "Tinta"}}
+type.para {"attrs": {"align": "center"}}
