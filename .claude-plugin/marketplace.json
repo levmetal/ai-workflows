@@ -1,0 +1,7 @@
+{
+  "name": "ai-workflows",
+  "owner": { "name": "levmetal" },
+  "plugins": [
+    { "name": "ai-workflows", "source": "./", "description": "Skills, agentes y comandos personales" }
+  ]
+}
