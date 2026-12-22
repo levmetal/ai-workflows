@@ -5,13 +5,14 @@ description: Editar imágenes en profundidad con PhotoCraft (clon open-source de
 
 # PhotoCraft para agentes
 
-Versión instalada 0.8.2 (2026-10-12). Repo: https://github.com/storytold/photocraft. Tiene 892 comandos.
+Verificado con PhotoCraft 0.8.2. Repo: https://github.com/storytold/photocraft. Tiene 892 comandos.
 
-## Rutas y conexión
-- CLI: `C:\Program Files\PhotoCraft\photocraft-cli.exe` (no está en PATH). App: `photocraft.exe` en la misma carpeta.
-- MCP registrado (scope user): `photocraft` → `photocraft-cli.exe mcp --automation-read-root C:\Users\Pc --automation-write-root C:\Users\Pc\Pictures\PhotoCraft --automation-write-root C:\Users\Pc\Desktop\ocastia-work`.
-  - **Lee** cualquier archivo bajo `C:\Users\Pc`. **Escribe solo** en `C:\Users\Pc\Pictures\PhotoCraft` y en `C:\Users\Pc\Desktop\ocastia-work`. Un guardado fuera de esas carpetas se rechaza: guardar en una de ellas y avisar al usuario dónde quedó.
-- Modo puente con la app abierta (solo si el usuario lo pide): `photocraft.exe --control 7878 --control-token-file <ruta privada> --automation-read-root … --automation-write-root …` y luego `photocraft-cli mcp --bridge 127.0.0.1:7878 --control-token-file <misma ruta>`. Usa token de 256 bits. Las herramientas `ui_*` solo funcionan en este modo.
+## Requisitos y detección
+- Usa las herramientas MCP `photocraft` si están en la sesión.
+- Si no, busca `photocraft-cli` en el PATH o en la carpeta estándar de aplicaciones del sistema.
+- Si no está instalado, dilo y ofrece otra vía. Instalación: `mcps/instalar-apps-craft.md` del repositorio ai-workflows.
+- El servidor solo lee y escribe en las carpetas que se le autorizaron. Guarda en el proyecto actual; si lo rechaza, usa una autorizada y copia el archivo.
+- Modo puente con la app abierta (solo si el usuario lo pide): `photocraft --control <puerto> --control-token-file <ruta privada>` y luego `photocraft-cli mcp --bridge 127.0.0.1:<puerto> --control-token-file <misma ruta>`. Usa un token de 256 bits. Las herramientas `ui_*` solo funcionan así.
 
 ## Herramientas MCP (verificadas con tools/list)
 `command_list` (filter, enabled_only) · `command_run` (id, params, wait) · `command_batch` (steps, stop_on_error) · `doc_new` · `doc_open` · `doc_place` · `doc_save` · `doc_export` · `doc_export_layers` · `doc_inspect` · `doc_select` · `doc_close` · `session_list` · `render_preview` (index, max_side ≤ 2048, devuelve PNG) · `jobs_list` / `jobs_cancel` · bridge: `ui_inspect`, `ui_screenshot`, `ui_pointer`, `ui_menu_invoke`, `ui_set`, `control_call`.
@@ -31,12 +32,12 @@ Versión instalada 0.8.2 (2026-10-12). Repo: https://github.com/storytold/photoc
    3. Rellenar el fondo con `ImageDraw.floodfill` desde las cuatro esquinas; lo que no se rellena es el objeto (incluidos los huecos interiores).
    4. Usar ese resultado como `putalpha`.
 
-   Ejemplo: `localtest\photocraft-prueba\cassette-green.png`. Verificar siempre componiendo sobre magenta (`alpha_composite` sobre un fondo `(255,0,255)`) y ampliando los bordes con zoom.
+   Verificar siempre componiendo sobre magenta (`alpha_composite` sobre un fondo `(255,0,255)`) y ampliando los bordes con zoom.
 10. **CLI en Windows:** pasar el JSON de `--params` **desde Bash**, no desde PowerShell 5.1, porque PowerShell quita las comillas (error `key must be a string`).
 
 ## CLI rápida (desde Bash)
 ```bash
-CLI="/c/Program Files/PhotoCraft/photocraft-cli.exe"
+CLI="photocraft-cli"   # o su ruta completa si no está en el PATH
 "$CLI" info foto.jpg --compact
 "$CLI" commands --filter curves
 "$CLI" run foto.jpg --cmd filter.cameraRaw --params '{"highlights":-40,"shadows":35,"vibrance":25}' \
@@ -54,5 +55,3 @@ CLI="/c/Program Files/PhotoCraft/photocraft-cli.exe"
 | `layer.newAdjustmentLayer.vibrance` | vibrance, saturation ±100 |
 | `filter.sharpen.smartSharpen` | amount 1..500, radius 0.1..64, reduceNoise 0..100 |
 | `filter.blur.gaussianBlur` | consultar con `--json` |
-
-Prueba de referencia: `C:\Users\Pc\Desktop\localtest\photocraft-prueba\` (original.jpg → editado.psd/jpg).

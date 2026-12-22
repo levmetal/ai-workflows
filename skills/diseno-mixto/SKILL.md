@@ -8,6 +8,16 @@ description: Flujo mixto (SVG nativo + VectorCraft) para crear gráficos vectori
 **Regla:** dibujar en SVG nativo; usar VectorCraft para abrir, revisar y exportar.
 La app no mejora el diseño. La calidad sale de las decisiones de diseño y de mirar el render y corregir.
 
+## Requisitos y detección
+
+No asumas rutas ni sistema operativo. Comprueba qué hay, en este orden:
+
+1. Herramientas MCP `vectorcraft` en la sesión (búscalas con ToolSearch si están diferidas).
+2. Si no, un navegador basado en Chromium (ver "Sin VectorCraft").
+3. Si tampoco, entrega el SVG y di que no pudiste revisarlo visualmente.
+
+Para instalar VectorCraft como MCP: `mcps/instalar-apps-craft.md` del repositorio ai-workflows.
+
 ## Flujo
 
 1. **Encargo.** Define entregable (SVG, PNG, PDF), tamaño y uso. Pregunta solo si cambia el resultado.
@@ -18,11 +28,11 @@ La app no mejora el diseño. La calidad sale de las decisiones de diseño y de m
 6. **Exportar** con `mcp__vectorcraft__export`:
    - PNG: `scale: 2` (o más según el uso).
    - PDF para imprenta: `options: {"advanced": {"outlineText": true}}`.
-7. **Entregar.** Copia los archivos a la carpeta del proyecto e indica las rutas.
+7. **Entregar.** Deja los archivos dentro del proyecto actual e indica sus rutas.
 
 ## Detalles de VectorCraft
 
-- Lee dentro de `C:\Users\Pc`; **solo escribe en `C:\Users\Pc\Desktop\ocastia-work`**. Exporta a una subcarpeta ahí y copia al proyecto.
+- El servidor solo lee y escribe en las carpetas que se le autorizaron (salen en sus instrucciones o en el error). Guarda en la carpeta del proyecto; si la rechaza, exporta a una autorizada y copia el archivo al proyecto.
 - El documento abierto puede perderse si el servidor se reinicia: vuelve a abrir el SVG.
 - Cada `open_file` abre un documento nuevo; reábrelo después de cada edición del SVG.
 
@@ -40,13 +50,13 @@ Desplazar trazados, degradados de malla, distorsión, calco de imagen, CMYK o fo
 
 Cuando el entregable es el propio SVG (p. ej., un icono para una web) y no hace falta PNG ni PDF.
 
-## Si VectorCraft no está disponible
+## Sin VectorCraft
 
-Edge sin ventana: renderiza al triple (`--force-device-scale-factor=3`) y reduce al tamaño final con interpolación bicúbica. La captura directa a 1x deja halos de color en el texto.
+Localiza un navegador Chromium instalado (Chrome, Edge o Chromium). Renderiza al triple y reduce al tamaño final con interpolación bicúbica: la captura directa a 1x puede dejar halos de color en el texto.
 
 ```bash
-"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless --disable-gpu --hide-scrollbars \
-  --force-device-scale-factor=3 --window-size=600,600 --screenshot="C:/ruta/salida-3x.png" "file:///C:/ruta/archivo.svg"
+"<navegador>" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=3 \
+  --window-size=<ancho>,<alto> --screenshot="<salida-3x.png>" "<URL file:// del SVG>"
 ```
 
 ## Otros trabajos (según funciones anunciadas, sin probar)
@@ -58,11 +68,11 @@ Edge sin ventana: renderiza al triple (`--force-device-scale-factor=3`) y reduce
 | Interfaces con diseño editable | FigCraft (código si el destino es el producto) |
 | Pixel art, sprites | PixelLab |
 
-Estas apps estaban desactualizadas el 2026-12-22; revisa la versión antes de juzgar sus resultados.
+Comprueba la versión instalada antes de juzgar sus resultados.
 
 ## Base de estas reglas
 
-Dos pruebas pequeñas el 2026-12-22 (un emblema con texto curvo y un icono de 5 formas):
+Dos pruebas pequeñas en Windows (2026-12-22) (un emblema con texto curvo y un icono de 5 formas):
 
 - El mismo SVG se veía casi igual en Edge y en VectorCraft, pero VectorCraft dio bordes de texto limpios a la primera.
 - Un error de dibujo (franja bajo una montaña) salió igual en ambos.

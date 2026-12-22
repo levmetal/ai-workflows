@@ -5,13 +5,13 @@ description: Maquetar documentos con DesignCraft (clon open-source de InDesign) 
 
 # DesignCraft para agentes
 
-Versión instalada 0.7.1 (pre-alpha). Guía completa para humanos: https://claude.ai/code/artifact/08ff7211-0aab-4761-8c5b-cda3ac675c03
+Verificado con DesignCraft 0.7.1 (pre-alpha). En otra versión, confirma los comandos con `describe`.
 
-## Rutas
-- CLI: `C:\Program Files\DesignCraft\designcraft-cli.exe` (no está en PATH)
-- App: `C:\Program Files\DesignCraft\designcraft.exe`
-- MCP registrado (scope user): `designcraft` → `designcraft-cli.exe mcp` (headless)
-- Plantilla probada: `template-cartel.dcs` junto a este archivo
+## Requisitos y detección
+- Usa las herramientas MCP `designcraft` si están en la sesión.
+- Si no, busca `designcraft-cli` en el PATH o en la carpeta estándar de aplicaciones del sistema. En los ejemplos, `$cli` es su ruta.
+- Si no está instalado, dilo y ofrece otra vía (HTML o SVG). Instalación: `mcps/instalar-apps-craft.md` del repositorio ai-workflows.
+- Plantilla probada: `template-cartel.dcs`, junto a este archivo.
 
 ## Qué vía usar
 - **MCP** (por defecto): herramientas `execute`, `batch`, `inspect_document`, `get_story`, `set_story_text`, `new_document`, `open_document`, `save_document`, `place_image`, `render_page` (devuelve PNG para mirarlo), `export_png`, `list_commands`. Si no aparecen en la sesión → usar CLI.
@@ -51,6 +51,6 @@ Versión instalada 0.7.1 (pre-alpha). Guía completa para humanos: https://claud
 4. **Renderizar y mirar la imagen** (`render_page` o exportar un PNG y leerlo). Revisar desbordes (`overset` en `get_story`), solapes y contraste. Corregir.
 5. Entregar el `.designcraft` + PDF/PNG en una carpeta del proyecto, nunca en rutas arbitrarias.
 
-Para diseños con muchos pasos, generar el `.dcs` con un script que cuente los `$N` y calcule los bytes de cada tramo de color (ejemplo: `C:\Users\Pc\Desktop\localtest\designcraft-prueba\hero-levi\gen-hero.ps1`). Ese `.ps1` sí debe guardarse **con** BOM, porque PowerShell 5.1 lee como ANSI los archivos sin BOM y rompe los acentos. Si el texto se corta por desborde, agrandar el marco o bajar el tamaño o el interlineado.
+Para diseños con muchos pasos, generar el `.dcs` con un script que cuente los `$N` y calcule los bytes de cada tramo de color. Ese `.ps1` sí debe guardarse **con** BOM, porque PowerShell 5.1 lee como ANSI los archivos sin BOM y rompe los acentos. Si el texto se corta por desborde, agrandar el marco o bajar el tamaño o el interlineado.
 
 Si un paso falla en un script, mirar `failedIndex` / `error`; `--keep-going` registra el error y sigue.
