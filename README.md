@@ -30,6 +30,10 @@ Si las skills ya están en `~/.claude/skills`, instalar el plugin las duplica.
 
 Ejemplo: `feat(skills): agregar skill de diseño mixto`
 
+## Regla: agnóstico y plug and play
+
+Sin rutas de una máquina ni nombres de usuario. Cada skill detecta las herramientas disponibles, usa marcadores `<así>` y dice qué hacer si falta algo.
+
 ## Antes de subir
 
 Sin claves, tokens, contraseñas ni datos de clientes. Solo material propio; lo de terceros se anota con su enlace.
